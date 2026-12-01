@@ -1,0 +1,62 @@
+{% extends 'layout.twig' %}
+{% block title %}
+	{{car.brand}}
+	{{car.model}}
+{% endblock %}
+{% block content %}
+	<div class="container">
+		<div class="row d-flex justify-content-center">
+			<div class="col-6">
+				<h3 class="text-center" style="margin-top:1em">
+					Make payment for rent:</h3>
+				
+				
+					
+				<h4 class=" display-5" style="margin-top:2rem">
+					<span class="font-weight-bold">Car:</span>
+					{{rent.car.brand}} {{rent.car.model}}
+				</h4>
+
+                <h4 class=" display-5" style="margin-top:2rem">
+					<span class="font-weight-bold">Customer:</span>
+					{{rent.customer.name}} {{rent.customer.surname}}
+				</h4>
+
+				<h4 class=" display-5" style="margin-top:2rem">
+					<span class="font-weight-bold">Beggining of rent:</span>
+					{{rent.start}}
+				</h4>
+
+                <h4 class=" display-5" style="margin-top:2rem">
+					<span class="font-weight-bold">End of rent:</span>
+					{{rent.end}}
+				</h4>
+
+				<h4 class=" display-5" style="margin-top:2rem">
+					<span class="font-weight-bold">Number of days:</span>
+					{{days}}
+				</h4>
+                <h4 class=" display-5" style="margin-top:2rem">
+					<span class="font-weight-bold">Price per day:</span>
+					{{rent.car.pricePerDay}}
+				</h4>
+
+                  <h4 class=" display-5" style="margin-top:2rem">
+					<span class="font-weight-bold">Total price:</span>
+					{{totalPrice}}
+				</h4>
+			</div>
+		</div>
+		<div class="row d-flex justify-content-center" style="margin-top:1rem">
+			<a href="/cars" class="btn btn-info md-4" style="margin-right:1rem">Back</a>
+            <form action="" method="post" id="payment">
+                <input type="hidden" name="rentCarId" value="{{ rent.id }}">
+                <input type="hidden" name="totalPrice" value="{{ totalPrice }}">
+				<input type="hidden" name="days" value="{{ days }}">
+            </form>
+            <button class="btn btn-primary" type="submit"  form="payment" >Confirm payment </button>
+			
+
+		</div>
+	</div>
+{% endblock %}

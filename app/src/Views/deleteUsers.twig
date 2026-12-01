@@ -1,0 +1,31 @@
+{% extends 'layout.twig' %}
+{% block title %}
+    Delete Users
+{% endblock %}
+{% block content %}
+	<div class="container">
+        <div class="row">
+            <h1  class="text-center w-100">Users</h1>
+        </div>
+		 
+		
+        {% for user in users %}
+			<div class="row justify-content-center" style="margin-top:1rem;">
+				<div class="col-sm-12">
+					<div class="card text-black bg-light">
+						<div class="card-header">{{user.email}} </div>
+						<div class="card-body">
+							<p class="card-text text-center">{{user.type}}</p>
+                            <form action="" method="post">
+                                <input type="hidden" name="userId" value="{{user.id}}">
+                                <input class="btn btn-danger" type="submit" value="Delete user">
+                            </form>
+						</div>
+					</div>
+				</div>
+			</div>
+		{% endfor %}
+
+
+        
+{% endblock %}

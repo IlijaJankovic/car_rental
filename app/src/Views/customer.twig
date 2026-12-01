@@ -1,0 +1,48 @@
+{% extends 'layout.twig' %}
+{% block title %}
+	Customer Profile
+{% endblock %}
+{% block content %}
+	<div class="container ">
+
+		<div class="row justify-content-center" style="margin-top:1rem;">
+			<h1 class="col6"> My Profile</h1>
+		</div>
+
+		<div class="row justify-content-center" style="margin-top:1rem;">
+			<div class="col-sm-6">
+				<div class="card text-black bg-light">
+					<div class="card-header">Your Profile</div>
+					<div class="card-body">
+						<h5 class="card-title text-center">Name:</h5>
+						<p class="card-text text-center">{{customer.name}}</p>
+						<h5 class="card-title text-center">Surname:</h5>
+						<p class="card-text text-center">{{customer.surname}}</p>
+						<h5 class="card-title text-center">Date of birth:</h5>
+						<p class="card-text text-center">{{customer.dateOfBirth}}</p>
+						<h5 class="card-title text-center">Your points:</h5>
+						<p class="card-text text-center">{{customer.customerPoints}}</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="row justify-content-center" style="margin-top:1rem;">
+			<h1 class="col6"> Active rents</h1>
+		</div>
+		{% for rent in rents %}
+            <div class="row justify-content-center" style="margin-top:1rem;">
+				<div class="col-sm-6">
+					<div class="card text-black bg-light">
+						<div class="card-header">{{rent.car.brand}} {{rent.car.model}}</div>
+						<div class="card-body">
+							<p class="card-text text-left">{{rent.start|replace({'-': "."})}} - {{rent.end|replace({'-': "."})}}</p>
+                            <a href="/car?id={{ rent.car.id }}" class="btn btn-primary">See car details</a>
+						</div>
+					</div>
+				</div>
+			</div>
+            
+			{% endfor %}
+	</div>
+	{% endblock %}

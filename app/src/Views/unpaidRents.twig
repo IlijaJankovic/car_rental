@@ -1,0 +1,36 @@
+{% extends 'layout.twig' %}
+{% block title %}
+	Upaid rents
+{% endblock %}
+{% block content %}
+	<div class="container">
+		<div class="row">
+            <h1  class="text-center w-100">Rented cars</h1>
+        </div>
+
+			{% for rent in rents %}
+                <div class="row justify-content-center" style="margin-top:1rem;">
+				<div class="col-sm-6">
+					<div class="card text-black bg-light">
+						<div class="card-header">
+                            <div class="row">
+                                <div class="col-6 text-left">{{rent.car.brand}} {{rent.car.model}}</div>
+                                <div class="col-6 text-right" >{{rent.customer.name}} {{rent.customer.surname}}</div>
+                            </div>                  
+                        </div>
+						<div class="card-body">
+							<p class="card-text text-left">{{rent.start|replace({'-': "."})}} - {{rent.end|replace({'-': "."})}}</p>
+                            <a href="/car?id={{ rent.car.id }}" class="btn btn-primary">See car details</a>
+                            <a href="/makePayment?id={{ rent.id }}" class="btn btn-primary">Make payment</a>
+						</div>
+					</div>
+				</div>
+			</div>
+            
+			{% endfor %}
+
+		
+	</div>
+
+
+{% endblock %}

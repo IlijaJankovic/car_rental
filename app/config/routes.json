@@ -1,0 +1,151 @@
+{
+    "": {
+    "controller": "Default",
+    "method": "home"
+    },
+    
+    "login": {
+    "controller": "User",
+    "method": "login"
+    },
+
+    "register": {
+    "controller": "Customer",
+    "method": "register"
+    },
+
+    "logout": {
+    "controller": "User",
+    "method": "logout"
+    },
+
+    "comments": {
+    "controller": "Comment",
+    "method": "getAll"
+    },
+
+    "cars": {
+    "controller": "Car",
+    "method": "getAll"
+    },
+
+    "car": {
+    "controller": "Car",
+    "method": "get"
+    },
+
+    
+    "customer": {
+    "controller": "Customer",
+    "method": "get",
+    "login": "customer"
+    },
+
+    "leaveComment": {
+    "controller": "Comment",
+    "method": "leaveComment",
+    "login": "customer"
+    },
+
+    "myRents": {
+    "controller": "RentCar",
+    "method": "getByCustomer",
+    "login": "customer"
+    },
+    "rentCar": {
+    "controller": "RentCar",
+    "method": "rent",
+    "login": "customer"
+    },
+    "leaveRate": {
+    "controller": "Rating",
+    "method": "rate",
+    "login": "customer"
+    },
+
+
+
+    "employee": {
+    "controller": "Employee",
+    "method": "get",
+    "login": "employee"
+    },
+
+    "unpaidRents": {
+    "controller": "RentCar",
+    "method": "getUnpaid",
+    "login": "employee"
+    },
+
+    "makePayment": {
+    "controller": "Payment",
+    "method": "makePayment",
+    "login": "employee"
+    },
+
+    "addImage": {
+    "controller": "Car",
+    "method": "addImage",
+    "login": "employee"
+    },
+
+     "addColor": {
+    "controller": "Car",
+    "method": "addColor",
+    "login": "employee"
+    },
+     "increaseNumberOfCars": {
+    "controller": "Car",
+    "method": "increaseNumberOfCars",
+    "login": "employee"
+    },
+
+    "deleteComments": {
+    "controller": "Comment",
+    "method": "deleteComents",
+    "login": "employee"
+    },
+    
+    "addCar": {
+    "controller": "Car",
+    "method": "add",
+    "login": "employee"
+    },
+
+
+
+    "admin": {
+    "controller": "Admin",
+    "method": "get",
+    "login": "admin"
+    },
+
+     "addAdmin": {
+    "controller": "Admin",
+    "method": "add",
+    "login": "admin"
+    },
+
+     "addEmployee": {
+    "controller": "Employee",
+    "method": "add",
+    "login": "admin"
+    },
+
+     "reports": {
+    "controller": "Admin",
+    "method": "reports",
+    "login": "admin"
+    },
+
+    "deleteUsers": {
+    "controller": "User",
+    "method": "deleteUsers",
+    "login": "admin"
+    }
+}
+    
+
+
+
+

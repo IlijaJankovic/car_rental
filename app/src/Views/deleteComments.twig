@@ -1,0 +1,32 @@
+{% extends 'layout.twig' %}
+{% block title %}
+	Delete coments
+{% endblock %}
+{% block content %}
+	<div class="container">
+        <div class="row">
+            <h1  class="text-center w-100">Coments</h1>
+        </div>
+		 
+		
+        {% for comment in comments %}
+			<div class="row justify-content-center" style="margin-top:1rem;">
+				<div class="col-sm-12">
+					<div class="card text-black bg-light">
+						<div class="card-header">{{comment.customer.name}} {{comment.customer.surname}}</div>
+						<div class="card-body">
+							<p class="card-text text-center">{{comment.comment}}</p>
+							<p class="card-text text-right text-muted">{{comment.created}}</p>
+                            <form action="" method="post">
+                                <input type="hidden" name="commentId" value="{{comment.id}}">
+                                <input class="btn btn-danger" type="submit" value="Delete comment">
+                            </form>
+						</div>
+					</div>
+				</div>
+			</div>
+		{% endfor %}
+
+
+        
+{% endblock %}

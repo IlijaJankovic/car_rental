@@ -1,0 +1,31 @@
+{% extends 'layout.twig' %}
+{% block title %}
+	Rent a car
+{% endblock %}
+{% block content %}
+	<div class="container">
+        <div class="row">
+            <h1 class="text-center w-100"> Rent a car</h1>
+        </div>
+         <div class="row" style="margin-top:2rem">
+            <p class="text-center w-100"> Lorem ipsum dolor sit amet consectetur adipisicing elit. Id doloribus culpa error illo molestias officiis assumenda saepe, dolorem maiores, adipisci delectus nesciunt nemo accusamus voluptate iusto soluta fugit animi perferendis quia sint nam vitae sit officia quae? Tempora iure repellat rem! Molestias, blanditiis alias! Dolor pariatur, non porro architecto repellendus atque dicta deleniti necessitatibus, placeat, mollitia voluptates enim ipsam dolorum temporibus doloremque labore id molestias voluptate velit dignissimos. Harum enim blanditiis est vitae nemo sunt ullam facere corrupti, ex quod quasi ut dolor consequatur dolores iste quidem accusamus ea. Aperiam voluptas repudiandae accusamus vitae dolores qui consequuntur similique ut necessitatibus!</p>
+        </div>
+         <div class="row" style="margin-top:2rem">
+            <p class="text-center w-100"> Our firm has 5 years of work experience with {{numberOfCustomers}} satisfied customers that made {{numberOfRents}} rents with our App.
+                We have {{numberOfModels}} diferent models and  {{numberOfAvailableCars}} available vehicles .
+            </p>
+        </div>
+        <div class="row" style="margin-top:2rem">
+            <p class="text-center col-12">
+                 Rating: {{averageRating|number_format(2)}} <span class="text-muted">({{totalRates}})</span> 
+            </p>
+           
+        </div>
+         <div class="row d-flex justify-content-center" style="margin-top:2rem">
+           <a href="/leaveRate" class="btn btn-primary col-2">Rate our application</a>
+        </div>
+ 
+    </div>
+
+
+{% endblock %}
